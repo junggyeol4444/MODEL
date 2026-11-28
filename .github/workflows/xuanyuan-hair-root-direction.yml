@@ -1,0 +1,32 @@
+name: Xuanyuan rear lock root direction
+on:
+  push:
+    paths: ['.github/workflows/xuanyuan-hair-root-direction.yml', 'scripts/refine_hair_root_direction.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: xuanyuan-hair-layer-spacing-candidate
+          run-id: 46189110064
+          github-token: ${{ github.token }}
+          path: output/base
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' bpy==4.3.0 pillow
+      - run: python scripts/refine_hair_root_direction.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanyuan-hair-root-direction-candidate
+          path: |
+            output/xuanyuan_hair_root_direction_candidate.*
+            output/hair_root_direction_*
