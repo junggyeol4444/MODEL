@@ -1,0 +1,4 @@
+# 앞머리 표면 개선 인계
+시작 main 9cfca1010629ebf3dbc2dcc3d74a960934e6109f. 최근 워크플로 및 인계 확인. 직전 run 46148739003 성공, artifact 15264713197 다운로드, ZIP CRC 및 BLEND/GLB 헤더 정상. 원본 PNG 4장 Library에서 재확보 및 비교 열람. 원본 ZIP은 이번 회차 재다운로드하지 않음.
+직전 안전 접합은 139개 접합, 면 388 및 UV 유지, 열린 경계 430→246. 렌더에서 shell의 검은 균열 감소, 그러나 뭉친 앞머리 실루엣 및 얼굴 문제 잔존.
+이번 신규 scripts/refine_fringe_surface.py (68058af6acb5a9d42d2882b2c08d18246abb664f), .github/workflows/xuanyuan-fringe-surface.yml (ff4992d82b5d7b1f1276f3bbaf348f0b5e9761d9). 최신 성공 모델을 입력으로 내부 정점만 5회 제한 평활화, 경계 고정 및 최대 이동 제한, 토폴로지 유지. run 46152278822 시작. 결과 다운로드 및 전후 렌더 확인 전 채택 금지. 다음 작업은 앞머리 가닥 실루엣 재조형, 이후 장발 및 얼굴/눈/손/의상/장식/리토폴로지/UV/리깅/표정/물리/VRM/VRChat 검증. 완성품 아님.
