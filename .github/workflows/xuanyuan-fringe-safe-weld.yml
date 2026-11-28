@@ -1,0 +1,38 @@
+name: Xuanyuan safe fringe seam repair
+on:
+  push:
+    paths: ['.github/workflows/xuanyuan-fringe-safe-weld.yml', 'scripts/refine_fringe_safe_weld.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: xuanyuan-fringe-shell-candidate
+          run-id: 46144774604
+          github-token: ${{ github.token }}
+          path: output/base
+      - uses: actions/download-artifact@v4
+        with:
+          name: xuanyuan-frontal-hair-candidate
+          run-id: 46142705614
+          github-token: ${{ github.token }}
+          path: output/source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' bpy==4.3.0 pillow
+      - run: python scripts/refine_fringe_safe_weld.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanyuan-fringe-safe-weld-candidate
+          path: |
+            output/xuanyuan_fringe_safe_weld_candidate.*
+            output/fringe_safe_weld_*
