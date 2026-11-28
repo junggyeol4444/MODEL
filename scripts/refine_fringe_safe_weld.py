@@ -71,11 +71,12 @@ while True:
             test.free();rejected+=1;continue
         bmesh.ops.weld_verts(test,targetmap={v2:v1})
         st=stat(test)
-        if st[0:2]==baseline[0:2] and st[2]<baseline[2] and st[3]<=baseline[3] and uv_signature(test)==original_uv:
+        if st[0:2]==baseline[0:2] and st[2]<=baseline[2] and st[3]<=baseline[3] and uv_signature(test)==original_uv:
             bm.free();bm=test;accepted+=1;changed=True;break
         test.free();rejected+=1
     if not changed:break
 assert accepted>0,(base_metrics,accepted,rejected)
+print("accepted",accepted,"rejected",rejected,"topology",stat(bm),flush=True)
 bm.to_mesh(fringe.data);bm.free();fringe.data.update()
 after=metrics(fringe)
 assert after["faces"]==base_metrics["faces"]
