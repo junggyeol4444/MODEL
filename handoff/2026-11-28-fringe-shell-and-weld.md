@@ -17,3 +17,6 @@ Library 파일 목록(2026-11-26, images)에서 정확한 이름을 찾아 다�
 ## 남은 범위
 원본과 일치하는 앞머리 및 정수리/장발 조형과 얼굴 구조·눈·코·입, 피부, 결합 메시의 신체/의상/손/신발/장식 분리 및 재조형, UV/텍스처, 리토폴로지, 본/웨이트, 표정/립싱크, 물리, 실제 VRM·VRChat 검증. 현재 모델은 상용 완성품 아님.
 다음: 대체 run의 로그, 아티팩트, 렌더 확인 후 검은 접힘 및 비정상 연결의 잔존 여부를 우선 수정. 성공 실행과 시각적 채택을 구분한다.
+
+## 재실행 오류 수정
+run 46144907585 실패: `python: can't open file '/home/runner/work/MODEL/MODEL/scripts/refine_fringe_weld.py': [Errno 2] No such file or directory`, exit 2. 실제 코드 경로 scripts/weld_fringe_seams.py로 워크플로 수정(commit 97efeaf79afb69728594d45adbb51d29a1fce7d4), 새 run 46144950339 실행. 결과 검증 전까지 채택 금지.
