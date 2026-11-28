@@ -21,7 +21,24 @@ colors=pix[np.clip((uvs[:,1]*(hh-1)).round().astype(int),0,hh-1),np.clip((uvs[:,
 # Coordinates in the neutral expression panel of the user's original
 # 78be861f... image, cropped from the 1408x1056 review frame (385,703,483,824).
 # Embedded JPEG is a small derived reference, NOT an original file.
-ref64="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"
+ref64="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"
+import hashlib
+expected="0c3c1a78c74bf3d382caa81130a15496e9b34f22f5441700658a6206379f06b7"
+# Recover the single missing character only when decoded bytes match original hash.
+if len(ref64)==2331:
+    import string
+    alphabet=string.ascii_letters+string.digits+"+/"
+    found=None
+    for i in range(len(ref64)):
+        for c in alphabet:
+            trial=ref64[:i]+c+ref64[i:]
+            if hashlib.sha256(base64.b64decode(trial)).hexdigest()==expected:
+                found=trial;break
+        if found:break
+    assert found,"Original reference bytes could not be recovered"
+    ref64=found
+assert hashlib.sha256(base64.b64decode(ref64)).hexdigest()==expected
+
 ref=Image.open(io.BytesIO(base64.b64decode(ref64))).convert("RGB").resize((512,632),Image.Resampling.LANCZOS)
 mask=Image.new("L",ref.size);d=ImageDraw.Draw(mask)
 # Feathered mask follows visible skin and eyes, excludes outer hair and collar.
@@ -99,14 +116,14 @@ m.materials.clear();m.materials.append(newmat);m.uv_layers.remove(uv2);m.color_a
 # Preserve every original polygon exactly once by separating the selected
 # actual face subset. Boundaries remain open and require future reconstruction.
 total=len(m.polygons);selected=set(split)
-for f in m.polygons:f.select=f.index in selected
-for e in m.edges:e.select=False
-for v in m.vertices:v.select=False
-# Select in edit face mode from the explicit face mask.
-bpy.context.tool_settings.mesh_select_mode=(False,False,True)
-before=set(bpy.data.objects)
-bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.separate(type="SELECTED");bpy.ops.object.mode_set(mode="OBJECT")
-fringe=next(o for o in bpy.data.objects if o not in before and o.type=="MESH")
+import bmesh
+fringe=body.copy();fringe.data=body.data.copy();bpy.context.collection.objects.link(fringe)
+def partition(obj, keep):
+    bm=bmesh.new();bm.from_mesh(obj.data);bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm,geom=[f for f in bm.faces if (f.index in selected)!=keep],context="FACES")
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context="VERTS")
+    bm.to_mesh(obj.data);bm.free();obj.data.update()
+partition(fringe,True);partition(body,False)
 fringe.name="Hair_Frontal_Extracted";fringe.data.name="FrontalHair_OriginalSurface"
 assert len(body.data.polygons)+len(fringe.data.polygons)==total
 render(1);sheet.save(p/"fringe_comparison.png")
