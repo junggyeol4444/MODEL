@@ -1,0 +1,3 @@
+# 앞머리 외곽 수정 인계
+시작 main aaae26224aedfe9f3cf4925c9d4200135d543d3f. 워크플로 23개 및 최근 실행, 직전 인계 확인. run 46152278822 성공, artifact 15266078958 다운로드, CRC 정상, BLEND/GLB 헤더 확인. 내부 정점 98개 이동, 최대 0.0027000577, 면 388 및 경계 246 유지. 실제 4방향 비교에서 평활화 효과 미미, 넓게 돌출된 측면 앞머리 잔존. 기존 원본 4장 합본 reference_review.jpg 직접 열람했으나 이번 회차 개별 PNG와 원본 ZIP 재확보는 하지 못함.
+신규 scripts/refine_fringe_contour.py commit 911ef369776f2aaa3a950ebe3132e110c73c8dc4, .github/workflows/xuanyuan-fringe-contour.yml commit cf1b58a6a12d9afe03d2323a260d40912b5806bb. 최신 smooth 모델 기반, 중앙 앞머리 및 정수리를 유지하며 측면 하부 돌출부를 최대 22% 수평 축소 및 하향 이동. 면/연결 구조 보존 검사, 4방향 전후 렌더 및 GLB/BLEND 출력. run 46157133860 시작, 결과 확인 전 채택 금지. 다음: 실제 결과 다운로드 및 원본 대비 외곽 비교, 두피 노출/교차 확인, 가닥 및 장발 조형. 얼굴/눈/손/의상/장식/파츠 분리/리토폴로지/UV/리깅/웨이트/표정/물리/VRM/VRChat 미완료.
