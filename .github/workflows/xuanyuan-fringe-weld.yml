@@ -1,0 +1,32 @@
+name: Xuanyuan fringe seam weld
+on:
+  push:
+    paths: ['.github/workflows/xuanyuan-fringe-weld.yml', 'scripts/weld_fringe_seams.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: xuanyuan-frontal-hair-candidate
+          run-id: 46142705614
+          github-token: ${{ github.token }}
+          path: output/base
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' bpy==4.3.0 pillow
+      - run: python scripts/refine_fringe_weld.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanyuan-fringe-weld-candidate
+          path: |
+            output/xuanyuan_fringe_weld_candidate.*
+            output/fringe_weld_*
