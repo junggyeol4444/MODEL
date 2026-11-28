@@ -1,0 +1,3 @@
+# 2026-11-29 앞머리 균열 복구
+시작 main 08f51f2658657f0c280f665499db9b6e83cb0dd5, 워크플로 24개 및 최근 실행, 직전 인계 확인. run 46157133860 성공, artifact 15267713978 다운로드, CRC 및 BLEND/GLB 헤더 정상. 정점 249개 이동, 면 388 유지. 실제 전후 렌더 직접 열람 결과 측면에 검은 삼각형 균열이 크게 증가하여 시각적 실패. 원본 4장 합본 직접 비교, 개별 원본 및 ZIP은 이번 회차 미확보.
+최신 contour 씬을 입력으로 유지하고 손상된 fringe 정점만 smooth 후보 좌표로 복구한 후 fringe와 인접 결합 메시의 동일 공간 변형을 적용하는 scripts/refine_fringe_coherent.py 생성 e55f92a510cb23a1c54f27a23e7c4d48a80c8e34, workflow .github/workflows/xuanyuan-fringe-coherent.yml 생성 3c068512dc8961ac64d60f4fe5d1403de6a92288. run 46162653298 시작 확인. 결과 확인 전 채택 금지. 다음: 신규 렌더에서 균열 및 피부 변형 여부 확인, 실패시 해당 변형 취소 후 가닥 조형. 장발/얼굴/눈/손/의상/장식/분리/리토폴로지/UV/리깅/웨이트/표정/물리/VRM/VRChat 미완료.
